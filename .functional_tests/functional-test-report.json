@@ -1,0 +1,892 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "ANGULAR_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "ANGULAR",
+      "hasUi": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.wissensalt.test.sar"
+    },
+    "recommendedFunctionalTools": [
+      "SELENIUM",
+      "PLAYWRIGHT",
+      "MOCK_MVC"
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": ""
+      },
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": ""
+      },
+      {
+        "method": "POST",
+        "path": "/",
+        "source_file": "RegistrationEndPointImpl.java",
+        "controller": "RegistrationEndPointImpl",
+        "route_type": "rest_api"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "component": "DashboardComponent"
+      },
+      {
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "component": "LoginFormComponent"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 60547,
+      "baseUrl": "http://localhost:60547"
+    },
+    "_existing_tests_for_validation": {
+      "SELENIUM": [
+        "src/test/java/com/wissensalt/test/sar/APIErrorBuilder.java"
+      ],
+      "MOCK_MVC": [
+        "src/test/java/com/wissensalt/test/sar/SpringAngularRegistrationApplicationTests.java"
+      ]
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_profile_plus_llm",
+      "llmEnhanced": true,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 3,
+      "uiRoutesDetected": 2,
+      "pagesAnalyzed": 3,
+      "message": "Generated from deep source analysis: 3 API endpoint(s), 2 UI route(s), 3 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmAddedTests": 12,
+      "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+    },
+    "tests": [
+      {
+        "name": "Navigate to /dashboard and verify page content renders correctly",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          }
+        ],
+        "component": "DashboardComponent"
+      },
+      {
+        "name": "Page /dashboard renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Navigate to /dashboard and verify page content renders correctly",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          }
+        ],
+        "component": "DashboardComponent"
+      },
+      {
+        "name": "Page /dashboard renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify /login displays heading Please sign in",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          },
+          {
+            "type": "fill",
+            "locator": "#username",
+            "value": "User Name"
+          },
+          {
+            "type": "fill",
+            "locator": "#password",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "#username button, #username input[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Page /login renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /login shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "click",
+            "locator": "#username button:has-text(\"Submit\"), #username input[type=submit], #username button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Verify /login displays heading Please sign in",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          },
+          {
+            "type": "fill",
+            "locator": "#username",
+            "value": "User Name"
+          },
+          {
+            "type": "fill",
+            "locator": "#password",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "#username button, #username input[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Page /login renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /login shows validation error",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "click",
+            "locator": "#username button:has-text(\"Submit\"), #username input[type=submit], #username button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Verify servlet at /auth/logout handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/logout"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /auth/logout \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "GET"
+      },
+      {
+        "name": "POST /auth/logout \u2014 handles empty body gracefully",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST"
+      },
+      {
+        "name": "POST /auth/logout \u2014 edge case with invalid content type",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST_BAD_CONTENT_TYPE"
+      },
+      {
+        "name": "Verify servlet /auth/logout (endpoint) business logic",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/logout"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify servlet at /auth/login handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/login"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /auth/login \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "GET"
+      },
+      {
+        "name": "POST /auth/login \u2014 handles empty body gracefully",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST"
+      },
+      {
+        "name": "POST /auth/login \u2014 edge case with invalid content type",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST_BAD_CONTENT_TYPE"
+      },
+      {
+        "name": "Verify servlet /auth/login (endpoint) business logic",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/login"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Spring Boot application context loads (com.wissensalt.test.sar)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/",
+        "expectedStatus": 200,
+        "source_file": "SpringBootApplication",
+        "controller": "com.wissensalt.test.sar"
+      },
+      {
+        "name": "MockMVC: POST /auth/logout returns 2xx ()",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/auth/logout",
+        "expectedStatus": 200,
+        "method": "POST",
+        "source_file": "IAuthEndPoint.java",
+        "controller": ""
+      },
+      {
+        "name": "MockMVC: POST /auth/login returns 2xx ()",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/auth/login",
+        "expectedStatus": 200,
+        "method": "POST",
+        "source_file": "IAuthEndPoint.java",
+        "controller": ""
+      },
+      {
+        "name": "Register with valid data",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=mobileNumber]",
+            "value": "1234567890"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=firstName]",
+            "value": "John"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=lastName]",
+            "value": "Doe"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=email]",
+            "value": "johndoe@example.com"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=button]"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration successful"
+          }
+        ]
+      },
+      {
+        "name": "Register with valid data",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=mobileNumber]",
+            "value": "1234567890"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=firstName]",
+            "value": "John"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=lastName]",
+            "value": "Doe"
+          },
+          {
+            "type": "fill",
+            "locator": "[name=email]",
+            "value": "johndoe@example.com"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=button]"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Registration successful"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedFiles": [
+    "mockmvc/GeneratedMockMvcFunctionalTest.java",
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts",
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "java -jar target/*.jar --server.port=60547",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -v C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      },
+      {
+        "tool": "SELENIUM",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:60547",
+    "containerBaseUrl": "http://host.docker.internal:60547",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (app server on http://localhost:60547): 24 tests run, 9 passed, 15 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "cmd": [
+        "java",
+        "--add-opens",
+        "java.base/java.lang=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.util=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.lang.reflect=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.text=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.io=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.net=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.nio=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/sun.security.ssl=ALL-UNNAMED",
+        "-XX:+IgnoreUnrecognizedVMOptions",
+        "-jar",
+        "C:\\migrations\\migration_job_copies\\e87cd939c25649639e1983df04efa7e1-original\\spring-angular-registration\\target\\spring-angular-registration-0.0.1-SNAPSHOT.jar",
+        "--server.port=60547",
+        "--spring.datasource.driver-class-name=org.h2.Driver",
+        "--spring.datasource.url=jdbc:h2:mem:javaapex_test;DB_CLOSE_DELAY=-1;MODE=MySQL",
+        "--spring.datasource.initialization-mode=never",
+        "--spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect",
+        "--spring.jpa.hibernate.ddl-auto=update"
+      ],
+      "port": 60547,
+      "baseUrl": "http://localhost:60547",
+      "message": "Application started on dynamic port 60547."
+    },
+    "runners": [
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 25.472,
+        "output": "port.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)\r\n\tat org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)\r\n\tat org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[ERROR] Failures: \r\n[ERROR]   GeneratedSeleniumFunctionalTest.Page__login_renders_without_errors:218 Expected text on page: Please sign in ==> expected: <true> but was: <false>\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify__login_displays_heading_Please_sign_in:154 Expected text on page: Please sign in ==> expected: <true> but was: <false>\r\n[ERROR] Errors: \r\n[ERROR]   GeneratedSeleniumFunctionalTest.Register_with_valid_data:386 \ufffd NoSuchElement no such element: Unable to locate element: {\"method\":\"css selector\",\"selector\":\"[name=mobileNumber]\"}\n  (Session info: chrome=149.0.7827.115)\nFor documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [581fe0586f2d2a49bce826702e164368, findElement {using=css selector, value=[name=mobileNumber]}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.115, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60571}, goog:processID: 19756, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60571/devtoo..., se:cdpVersion: 149.0.7827.115, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 581fe0586f2d2a49bce826702e164368\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Submit_empty_form_on__login_shows_validation_error:258 \ufffd InvalidSelector invalid selector: Unable to locate an element with the xpath expression //button[contains(text(), \"Submit\")] | #username input[type=submit] | #username button because of the following error:\nSyntaxError: Failed to execute 'evaluate' on 'Document': The string '//button[contains(text(), \"Submit\")] | #username input[type=submit] | #username button' is not a valid XPath expression.\n  (Session info: chrome=149.0.7827.115)\nFor documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalid-selector-exception\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [65ad47f895967691aeacec0f5ca3bb51, findElement {using=xpath, value=//button[contains(text(), \"Submit\")] | #username input[type=submit] | #username button}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.115, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50776}, goog:processID: 1800, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50776/devtoo..., se:cdpVersion: 149.0.7827.115, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 65ad47f895967691aeacec0f5ca3bb51\r\n[INFO] \r\n[ERROR] Tests run: 8, Failures: 2, Errors: 2, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  23.780 s\r\n[INFO] Finished at: 2026-06-26T09:52:51+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-selenium-functional-tests: There are test failures.\r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\selenium\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nJun 26, 2026 9:52:36 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:36 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:38 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:38 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:40 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:40 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:42 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:42 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:44 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:44 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:46 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:46 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:48 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:48 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:50 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:50 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "omiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:48 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:48 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:50 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:50 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 8,
+        "tests_passed": 4,
+        "tests_failed": 4,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "report_url": "/allure-report"
+      },
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit"
+        ],
+        "exit_code": 1,
+        "timed_out": true,
+        "duration_sec": 1079.439,
+        "output": "Verify-servlet--d6142-gin-handles-POST-submission\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"0.897\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\trace.zip]]\n]]>\n</system-out>\n<error message=\"ENOENT: no such file or directory, open &apos;C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, &apos;_&apos;).replace(\\^_\\, &apos;&apos;) || &apos;home&apos;}.png&apos;\" type=\"Error\">\n<![CDATA[  functional.spec.ts:139:5 \u203a GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login \n\n    Error: ENOENT: no such file or directory, open 'C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, '_').replace(\\^_\\, '') || 'home'}.png'\n\n      143 |   expect(response!.status()).not.toBe(500);\n      144 |   await page.waitForLoadState('networkidle');\n    > 145 |   await page.screenshot({ path: `screenshots/route-{route.replace(/\\//g, '_').replace(/^_/, '') || 'home'}.png`, fullPage: true });\n          |   ^\n      146 |   const content = await page.content();\n      147 |   expect(content).not.toContain('HTTP Status 500');\n      148 |   expect(content).not.toContain('Service Unavailable');\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:145:3\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"0.938\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\trace.zip]]\n]]>\n</system-out>\n<error message=\"ENOENT: no such file or directory, open &apos;C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, &apos;_&apos;).replace(\\^_\\, &apos;&apos;) || &apos;home&apos;}.png&apos;\" type=\"Error\">\n<![CDATA[  functional.spec.ts:151:5 \u203a POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: ENOENT: no such file or directory, open 'C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, '_').replace(\\^_\\, '') || 'home'}.png'\n\n      155 |   expect(response!.status()).not.toBe(500);\n      156 |   await page.waitForLoadState('networkidle');\n    > 157 |   await page.screenshot({ path: `screenshots/route-{route.replace(/\\//g, '_').replace(/^_/, '') || 'home'}.png`, fullPage: true });\n          |   ^\n      158 |   const content = await page.content();\n      159 |   expect(content).not.toContain('HTTP Status 500');\n      160 |   expect(content).not.toContain('Service Unavailable');\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:157:3\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"0.959\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\trace.zip]]\n]]>\n</system-out>\n<error message=\"ENOENT: no such file or directory, open &apos;C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, &apos;_&apos;).replace(\\^_\\, &apos;&apos;) || &apos;home&apos;}.png&apos;\" type=\"Error\">\n<![CDATA[  functional.spec.ts:163:5 \u203a POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login \u2500\u2500\n\n    Error: ENOENT: no such file or directory, open 'C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, '_').replace(\\^_\\, '') || 'home'}.png'\n\n      167 |   expect(response!.status()).not.toBe(500);\n      168 |   await page.waitForLoadState('networkidle');\n    > 169 |   await page.screenshot({ path: `screenshots/route-{route.replace(/\\//g, '_').replace(/^_/, '') || 'home'}.png`, fullPage: true });\n          |   ^\n      170 |   const content = await page.content();\n      171 |   expect(content).not.toContain('HTTP Status 500');\n      172 |   expect(content).not.toContain('Service Unavailable');\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:169:3\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Home Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"332.373\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Home-Page-form-submission-works-correctly\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Home-Page-form-submission-works-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Home-Page-form-submission-works-correctly\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip]]\n]]>\n</system-out>\n<error message=\"Test timeout of 320000ms exceeded.\" type=\"Error\">\n<![CDATA[  functional.spec.ts:183:7 \u203a Home Page \u203a form submission works correctly \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Test timeout of 320000ms exceeded.\n\n    Error: locator.fill: Test timeout of 320000ms exceeded.\n    Call log:\n      - waiting for locator('[name=mobileNumber]')\n\n\n      182 |\n      183 |   test('form submission works correctly', async ({ page }) => {\n    > 184 | await page.locator('[name=mobileNumber]').fill('1234567890');  \n          |                                           ^\n      185 |   await page.screenshot({ path: 'screenshots/fill-[name=mobileNumber].png', fullPage: true });\n      186 | await page.locator('[name=firstName]').fill('John');  \n      187 |   await page.screenshot({ path: 'screenshots/fill-[name=firstName].png', fullPage: true });\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:184:43\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Home-Page-form-submission-works-correctly\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "leNumber].png', fullPage: true });\n      186 | await page.locator('[name=firstName]').fill('John');  \n      187 |   await page.screenshot({ path: 'screenshots/fill-[name=firstName].png', fullPage: true });\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:184:43\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Home-Page-form-submission-works-correctly\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 15,
+        "tests_passed": 4,
+        "tests_failed": 11,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 3.922,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ----------< com.wissensalt.test:spring-angular-registration >-----------\r\n[INFO] Building spring-angular-registration 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.1.0:resources (default-resources) @ spring-angular-registration ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] Copying 1 resource\r\n[INFO] Copying 2 resources\r\n[INFO] \r\n[INFO] --- compiler:3.8.0:compile (default-compile) @ spring-angular-registration ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.1.0:testResources (default-testResources) @ spring-angular-registration ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\e87cd939c25649639e1983df04efa7e1-original\\spring-angular-registration\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.8.0:testCompile (default-testCompile) @ spring-angular-registration ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- surefire:2.22.1:test (default-test) @ spring-angular-registration ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  2.209 s\r\n[INFO] Finished at: 2026-06-26T10:11:22+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project spring-angular-registration: No tests were executed!  (Set -DfailIfNoTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "output_tail": "tration ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.1.0:testResources (default-testResources) @ spring-angular-registration ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\e87cd939c25649639e1983df04efa7e1-original\\spring-angular-registration\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.8.0:testCompile (default-testCompile) @ spring-angular-registration ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- surefire:2.22.1:test (default-test) @ spring-angular-registration ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  2.209 s\r\n[INFO] Finished at: 2026-06-26T10:11:22+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project spring-angular-registration: No tests were executed!  (Set -DfailIfNoTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "SELENIUM_EXISTING",
+        "status": "skipped",
+        "executed": false,
+        "message": "No valid Java test classes found among existing files",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=SpringAngularRegistrationApplicationTests",
+          "test"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_sec": 16.912,
+        "output": "context.filter.ExcludeFilterContextCustomizer@be64738, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@48e4374, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@a9cd3b1, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@15eb5ee5], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].\r\n10:11:31.364 [main] DEBUG org.springframework.test.annotation.ProfileValueUtils - Retrieved @ProfileValueSourceConfiguration [null] for test class [com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests]\r\n10:11:31.364 [main] DEBUG org.springframework.test.annotation.ProfileValueUtils - Retrieved ProfileValueSource type [class org.springframework.test.annotation.SystemProfileValueSource] for class [com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests]\r\n10:11:31.523 [main] DEBUG org.springframework.test.context.support.TestPropertySourceUtils - Adding inlined properties to environment: {spring.jmx.enabled=false, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=-1}\r\n\r\n  .   ____          _            __ _ _\r\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\r\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\r\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\r\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\r\n =========|_|==============|___/=/_/_/_/\r\n :: Spring Boot ::        (v2.1.3.RELEASE)\r\n\r\nSPRING-ANGULAR-REGISTRATION | 10:11:32.340 [main] INFO  c.w.t.s.SpringAngularRegistrationApplicationTests - Starting SpringAngularRegistrationApplicationTests on ST-Srikkanth with PID 4296 (started by ST-Srikkanth in C:\\migrations\\migration_job_copies\\e87cd939c25649639e1983df04efa7e1-original\\spring-angular-registration)\r\nSPRING-ANGULAR-REGISTRATION | 10:11:32.342 [main] DEBUG c.w.t.s.SpringAngularRegistrationApplicationTests - Running with Spring Boot v2.1.3.RELEASE, Spring v5.1.5.RELEASE\r\nSPRING-ANGULAR-REGISTRATION | 10:11:32.342 [main] INFO  c.w.t.s.SpringAngularRegistrationApplicationTests - The following profiles are active: local\r\nSPRING-ANGULAR-REGISTRATION | 10:11:33.544 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data repositories in DEFAULT mode.\r\nSPRING-ANGULAR-REGISTRATION | 10:11:33.672 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 117ms. Found 2 repository interfaces.\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.155 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.transaction.annotation.ProxyTransactionManagementConfiguration' of type [org.springframework.transaction.annotation.ProxyTransactionManagementConfiguration$$EnhancerBySpringCGLIB$$6c0eb8ab] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.416 [main] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Starting...\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.650 [main] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Start completed.\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.828 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [\n\tname: default\n\t...]\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.954 [main] INFO  org.hibernate.Version - HHH000412: Hibernate Core {5.3.7.Final}\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.956 [main] INFO  org.hibernate.cfg.Environment - HHH000206: hibernate.properties not found\r\nSPRING-ANGULAR-REGISTRATION | 10:11:35.153 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.0.4.Final}\r\nSPRING-ANGULAR-REGISTRATION | 10:11:35.360 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.H2Dialect\r\nSPRING-ANGULAR-REGISTRATION | 10:11:35.417 [main] INFO  o.h.e.j.e.i.LobCreatorBuilderImpl - HHH000421: Disabling contextual LOB creation as hibernate.jdbc.lob.non_contextual_creation is true\r\nSPRING-ANGULAR-REGISTRATION | 10:11:36.455 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:37.327 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Creating filter chain: any request, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@56d6e2e1, org.springframework.security.web.context.SecurityContextPersistenceFilter@fc21ff4, org.springframework.security.web.header.HeaderWriterFilter@4d93e5bf, org.springframework.security.web.authentication.logout.LogoutFilter@848d9bc, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@3663af34, com.wissensalt.test.sar.config.CorsFilter@4e9695cf, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@69e8b711, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@603faaad, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@43e86c0c, org.springframework.security.web.session.SessionManagementFilter@33bd9ac3, org.springframework.security.web.access.ExceptionTranslationFilter@3bf4644c, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@3a359f7c]\r\nSPRING-ANGULAR-REGISTRATION | 10:11:37.961 [main] INFO  o.s.s.c.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.026 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration$JpaWebMvcConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.382 [main] INFO  c.w.t.s.SpringAngularRegistrationApplicationTests - Started SpringAngularRegistrationApplicationTests in 6.845 seconds (JVM running for 7.924)\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.423 [main] INFO  o.s.t.c.t.TransactionContext - Began transaction (1) for test context [DefaultTestContext@59402b8f testClass = SpringAngularRegistrationApplicationTests, testInstance = com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests@712213ed, testMethod = testRegisterUser@SpringAngularRegistrationApplicationTests, testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@7188af83 testClass = SpringAngularRegistrationApplicationTests, locations = '{}', classes = '{class com.wissensalt.test.sar.SpringAngularRegistrationApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@be64738, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@48e4374, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@a9cd3b1, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@15eb5ee5], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.populatedRequestContextHolder' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.resetRequestContextHolder' -> true]]; transaction manager [org.springframework.orm.jpa.JpaTransactionManager@3146f3d7]; rollback [true]\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.530 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.530 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.542 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 12 ms\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.690 [main] INFO  o.h.h.i.QueryTranslatorFactoryInitiator - HHH000397: Using ASTQueryTranslatorFactory\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.013 [main] INFO  o.s.t.c.t.TransactionContext - Rolled back transaction for test: [DefaultTestContext@59402b8f testClass = SpringAngularRegistrationApplicationTests, testInstance = com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests@712213ed, testMethod = testRegisterUser@SpringAngularRegistrationApplicationTests, testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@7188af83 testClass = SpringAngularRegistrationApplicationTests, locations = '{}', classes = '{class com.wissensalt.test.sar.SpringAngularRegistrationApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@be64738, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@48e4374, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@a9cd3b1, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@15eb5ee5], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.populatedRequestContextHolder' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.resetRequestContextHolder' -> true]]\r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.172 s - in com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.058 [Thread-2] INFO  o.s.s.c.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.060 [Thread-2] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.062 [Thread-2] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Shutdown initiated...\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.065 [Thread-2] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Shutdown completed.\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD SUCCESS\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  14.229 s\r\n[INFO] Finished at: 2026-06-26T10:11:39+05:30\r\n[INFO] ------------------------------------------------------------------------",
+        "output_tail": "gframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.populatedRequestContextHolder' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.resetRequestContextHolder' -> true]]\r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.172 s - in com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.058 [Thread-2] INFO  o.s.s.c.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.060 [Thread-2] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.062 [Thread-2] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Shutdown initiated...\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.065 [Thread-2] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Shutdown completed.\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD SUCCESS\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  14.229 s\r\n[INFO] Finished at: 2026-06-26T10:11:39+05:30\r\n[INFO] ------------------------------------------------------------------------",
+        "tests_run": 1,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "passed",
+        "test_type": "existing"
+      }
+    ],
+    "tests_run": 24,
+    "tests_passed": 9,
+    "tests_failed": 15,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:60547",
+    "server_type": "app"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 24,
+    "tests_passed": 9,
+    "tests_failed": 15,
+    "message": "External validation (app server on http://localhost:60547): 24 tests run, 9 passed, 15 failed.",
+    "runners": [
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 25.472,
+        "output": "port.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)\r\n\tat org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)\r\n\tat org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)\r\n\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[ERROR] Failures: \r\n[ERROR]   GeneratedSeleniumFunctionalTest.Page__login_renders_without_errors:218 Expected text on page: Please sign in ==> expected: <true> but was: <false>\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Verify__login_displays_heading_Please_sign_in:154 Expected text on page: Please sign in ==> expected: <true> but was: <false>\r\n[ERROR] Errors: \r\n[ERROR]   GeneratedSeleniumFunctionalTest.Register_with_valid_data:386 \ufffd NoSuchElement no such element: Unable to locate element: {\"method\":\"css selector\",\"selector\":\"[name=mobileNumber]\"}\n  (Session info: chrome=149.0.7827.115)\nFor documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [581fe0586f2d2a49bce826702e164368, findElement {using=css selector, value=[name=mobileNumber]}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.115, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60571}, goog:processID: 19756, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60571/devtoo..., se:cdpVersion: 149.0.7827.115, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 581fe0586f2d2a49bce826702e164368\r\n[ERROR]   GeneratedSeleniumFunctionalTest.Submit_empty_form_on__login_shows_validation_error:258 \ufffd InvalidSelector invalid selector: Unable to locate an element with the xpath expression //button[contains(text(), \"Submit\")] | #username input[type=submit] | #username button because of the following error:\nSyntaxError: Failed to execute 'evaluate' on 'Document': The string '//button[contains(text(), \"Submit\")] | #username input[type=submit] | #username button' is not a valid XPath expression.\n  (Session info: chrome=149.0.7827.115)\nFor documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalid-selector-exception\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [65ad47f895967691aeacec0f5ca3bb51, findElement {using=xpath, value=//button[contains(text(), \"Submit\")] | #username input[type=submit] | #username button}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 149.0.7827.115, chrome: {chromedriverVersion: 149.0.7827.155 (07b52360cc1..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50776}, goog:processID: 1800, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50776/devtoo..., se:cdpVersion: 149.0.7827.115, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 65ad47f895967691aeacec0f5ca3bb51\r\n[INFO] \r\n[ERROR] Tests run: 8, Failures: 2, Errors: 2, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  23.780 s\r\n[INFO] Finished at: 2026-06-26T09:52:51+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-selenium-functional-tests: There are test failures.\r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\selenium\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nJun 26, 2026 9:52:36 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:36 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:38 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:38 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:40 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:40 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:42 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:42 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:44 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:44 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:46 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:46 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:48 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:48 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:50 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:50 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "omiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:48 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:48 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nJun 26, 2026 9:52:50 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 149\r\nJun 26, 2026 9:52:50 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 149.0.7827.115. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 8,
+        "tests_passed": 4,
+        "tests_failed": 4,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "report_url": "/allure-report"
+      },
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit"
+        ],
+        "exit_code": 1,
+        "timed_out": true,
+        "duration_sec": 1079.439,
+        "output": "Verify-servlet--d6142-gin-handles-POST-submission\\trace.zip]]\n]]>\n</system-out>\n</testcase>\n<testcase name=\"GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"0.897\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\trace.zip]]\n]]>\n</system-out>\n<error message=\"ENOENT: no such file or directory, open &apos;C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, &apos;_&apos;).replace(\\^_\\, &apos;&apos;) || &apos;home&apos;}.png&apos;\" type=\"Error\">\n<![CDATA[  functional.spec.ts:139:5 \u203a GET /auth/login \u2014 endpoint responds without server error \u00b7 /auth/login \n\n    Error: ENOENT: no such file or directory, open 'C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, '_').replace(\\^_\\, '') || 'home'}.png'\n\n      143 |   expect(response!.status()).not.toBe(500);\n      144 |   await page.waitForLoadState('networkidle');\n    > 145 |   await page.screenshot({ path: `screenshots/route-{route.replace(/\\//g, '_').replace(/^_/, '') || 'home'}.png`, fullPage: true });\n          |   ^\n      146 |   const content = await page.content();\n      147 |   expect(content).not.toContain('HTTP Status 500');\n      148 |   expect(content).not.toContain('Service Unavailable');\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:145:3\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-GET-auth-login--7d85d-t-server-error-\u00b7-auth-login\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"0.938\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\trace.zip]]\n]]>\n</system-out>\n<error message=\"ENOENT: no such file or directory, open &apos;C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, &apos;_&apos;).replace(\\^_\\, &apos;&apos;) || &apos;home&apos;}.png&apos;\" type=\"Error\">\n<![CDATA[  functional.spec.ts:151:5 \u203a POST /auth/login \u2014 handles empty body gracefully \u00b7 /auth/login \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: ENOENT: no such file or directory, open 'C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, '_').replace(\\^_\\, '') || 'home'}.png'\n\n      155 |   expect(response!.status()).not.toBe(500);\n      156 |   await page.waitForLoadState('networkidle');\n    > 157 |   await page.screenshot({ path: `screenshots/route-{route.replace(/\\//g, '_').replace(/^_/, '') || 'home'}.png`, fullPage: true });\n          |   ^\n      158 |   const content = await page.content();\n      159 |   expect(content).not.toContain('HTTP Status 500');\n      160 |   expect(content).not.toContain('Service Unavailable');\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:157:3\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-d0a05-ody-gracefully-\u00b7-auth-login\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login\" classname=\"functional.spec.ts\" time=\"0.959\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\trace.zip]]\n]]>\n</system-out>\n<error message=\"ENOENT: no such file or directory, open &apos;C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, &apos;_&apos;).replace(\\^_\\, &apos;&apos;) || &apos;home&apos;}.png&apos;\" type=\"Error\">\n<![CDATA[  functional.spec.ts:163:5 \u203a POST /auth/login \u2014 edge case with invalid content type \u00b7 /auth/login \u2500\u2500\n\n    Error: ENOENT: no such file or directory, open 'C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\screenshots\\route-{route.replace(\\g, '_').replace(\\^_\\, '') || 'home'}.png'\n\n      167 |   expect(response!.status()).not.toBe(500);\n      168 |   await page.waitForLoadState('networkidle');\n    > 169 |   await page.screenshot({ path: `screenshots/route-{route.replace(/\\//g, '_').replace(/^_/, '') || 'home'}.png`, fullPage: true });\n          |   ^\n      170 |   const content = await page.content();\n      171 |   expect(content).not.toContain('HTTP Status 500');\n      172 |   expect(content).not.toContain('Service Unavailable');\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:169:3\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-POST-auth-login-80935-d-content-type-\u00b7-auth-login\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Home Page \u203a form submission works correctly\" classname=\"functional.spec.ts\" time=\"332.373\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Home-Page-form-submission-works-correctly\\test-failed-1.png]]\n\n[[ATTACHMENT|test-results\\functional-Home-Page-form-submission-works-correctly\\video.webm]]\n\n[[ATTACHMENT|test-results\\functional-Home-Page-form-submission-works-correctly\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip]]\n]]>\n</system-out>\n<error message=\"Test timeout of 320000ms exceeded.\" type=\"Error\">\n<![CDATA[  functional.spec.ts:183:7 \u203a Home Page \u203a form submission works correctly \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Test timeout of 320000ms exceeded.\n\n    Error: locator.fill: Test timeout of 320000ms exceeded.\n    Call log:\n      - waiting for locator('[name=mobileNumber]')\n\n\n      182 |\n      183 |   test('form submission works correctly', async ({ page }) => {\n    > 184 | await page.locator('[name=mobileNumber]').fill('1234567890');  \n          |                                           ^\n      185 |   await page.screenshot({ path: 'screenshots/fill-[name=mobileNumber].png', fullPage: true });\n      186 | await page.locator('[name=firstName]').fill('John');  \n      187 |   await page.screenshot({ path: 'screenshots/fill-[name=firstName].png', fullPage: true });\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:184:43\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Home-Page-form-submission-works-correctly\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "leNumber].png', fullPage: true });\n      186 | await page.locator('[name=firstName]').fill('John');  \n      187 |   await page.screenshot({ path: 'screenshots/fill-[name=firstName].png', fullPage: true });\n        at C:\\migrations\\workspace_restores\\43254253-7620-4dd1-835f-78fcf91e8914\\tests-20260626-042042-67eae84f\\.functional_tests\\playwright\\functional.spec.ts:184:43\n\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\test-failed-1.png\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    attachment #2: video (video/webm) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\video.webm\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error Context: test-results\\functional-Home-Page-form-submission-works-correctly\\error-context.md\n\n    attachment #4: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Home-Page-form-submission-works-correctly\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 15,
+        "tests_passed": 4,
+        "tests_failed": 11,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 3.922,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ----------< com.wissensalt.test:spring-angular-registration >-----------\r\n[INFO] Building spring-angular-registration 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.1.0:resources (default-resources) @ spring-angular-registration ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] Copying 1 resource\r\n[INFO] Copying 2 resources\r\n[INFO] \r\n[INFO] --- compiler:3.8.0:compile (default-compile) @ spring-angular-registration ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.1.0:testResources (default-testResources) @ spring-angular-registration ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\e87cd939c25649639e1983df04efa7e1-original\\spring-angular-registration\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.8.0:testCompile (default-testCompile) @ spring-angular-registration ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- surefire:2.22.1:test (default-test) @ spring-angular-registration ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  2.209 s\r\n[INFO] Finished at: 2026-06-26T10:11:22+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project spring-angular-registration: No tests were executed!  (Set -DfailIfNoTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "output_tail": "tration ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.1.0:testResources (default-testResources) @ spring-angular-registration ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\e87cd939c25649639e1983df04efa7e1-original\\spring-angular-registration\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.8.0:testCompile (default-testCompile) @ spring-angular-registration ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- surefire:2.22.1:test (default-test) @ spring-angular-registration ---\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  2.209 s\r\n[INFO] Finished at: 2026-06-26T10:11:22+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project spring-angular-registration: No tests were executed!  (Set -DfailIfNoTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "SELENIUM_EXISTING",
+        "status": "skipped",
+        "executed": false,
+        "message": "No valid Java test classes found among existing files",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=SpringAngularRegistrationApplicationTests",
+          "test"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_sec": 16.912,
+        "output": "context.filter.ExcludeFilterContextCustomizer@be64738, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@48e4374, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@a9cd3b1, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@15eb5ee5], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].\r\n10:11:31.364 [main] DEBUG org.springframework.test.annotation.ProfileValueUtils - Retrieved @ProfileValueSourceConfiguration [null] for test class [com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests]\r\n10:11:31.364 [main] DEBUG org.springframework.test.annotation.ProfileValueUtils - Retrieved ProfileValueSource type [class org.springframework.test.annotation.SystemProfileValueSource] for class [com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests]\r\n10:11:31.523 [main] DEBUG org.springframework.test.context.support.TestPropertySourceUtils - Adding inlined properties to environment: {spring.jmx.enabled=false, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true, server.port=-1}\r\n\r\n  .   ____          _            __ _ _\r\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\r\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\r\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\r\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\r\n =========|_|==============|___/=/_/_/_/\r\n :: Spring Boot ::        (v2.1.3.RELEASE)\r\n\r\nSPRING-ANGULAR-REGISTRATION | 10:11:32.340 [main] INFO  c.w.t.s.SpringAngularRegistrationApplicationTests - Starting SpringAngularRegistrationApplicationTests on ST-Srikkanth with PID 4296 (started by ST-Srikkanth in C:\\migrations\\migration_job_copies\\e87cd939c25649639e1983df04efa7e1-original\\spring-angular-registration)\r\nSPRING-ANGULAR-REGISTRATION | 10:11:32.342 [main] DEBUG c.w.t.s.SpringAngularRegistrationApplicationTests - Running with Spring Boot v2.1.3.RELEASE, Spring v5.1.5.RELEASE\r\nSPRING-ANGULAR-REGISTRATION | 10:11:32.342 [main] INFO  c.w.t.s.SpringAngularRegistrationApplicationTests - The following profiles are active: local\r\nSPRING-ANGULAR-REGISTRATION | 10:11:33.544 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data repositories in DEFAULT mode.\r\nSPRING-ANGULAR-REGISTRATION | 10:11:33.672 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 117ms. Found 2 repository interfaces.\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.155 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.transaction.annotation.ProxyTransactionManagementConfiguration' of type [org.springframework.transaction.annotation.ProxyTransactionManagementConfiguration$$EnhancerBySpringCGLIB$$6c0eb8ab] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.416 [main] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Starting...\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.650 [main] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Start completed.\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.828 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [\n\tname: default\n\t...]\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.954 [main] INFO  org.hibernate.Version - HHH000412: Hibernate Core {5.3.7.Final}\r\nSPRING-ANGULAR-REGISTRATION | 10:11:34.956 [main] INFO  org.hibernate.cfg.Environment - HHH000206: hibernate.properties not found\r\nSPRING-ANGULAR-REGISTRATION | 10:11:35.153 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.0.4.Final}\r\nSPRING-ANGULAR-REGISTRATION | 10:11:35.360 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.H2Dialect\r\nSPRING-ANGULAR-REGISTRATION | 10:11:35.417 [main] INFO  o.h.e.j.e.i.LobCreatorBuilderImpl - HHH000421: Disabling contextual LOB creation as hibernate.jdbc.lob.non_contextual_creation is true\r\nSPRING-ANGULAR-REGISTRATION | 10:11:36.455 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:37.327 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Creating filter chain: any request, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@56d6e2e1, org.springframework.security.web.context.SecurityContextPersistenceFilter@fc21ff4, org.springframework.security.web.header.HeaderWriterFilter@4d93e5bf, org.springframework.security.web.authentication.logout.LogoutFilter@848d9bc, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@3663af34, com.wissensalt.test.sar.config.CorsFilter@4e9695cf, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@69e8b711, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@603faaad, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@43e86c0c, org.springframework.security.web.session.SessionManagementFilter@33bd9ac3, org.springframework.security.web.access.ExceptionTranslationFilter@3bf4644c, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@3a359f7c]\r\nSPRING-ANGULAR-REGISTRATION | 10:11:37.961 [main] INFO  o.s.s.c.ThreadPoolTaskExecutor - Initializing ExecutorService 'applicationTaskExecutor'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.026 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration$JpaWebMvcConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.382 [main] INFO  c.w.t.s.SpringAngularRegistrationApplicationTests - Started SpringAngularRegistrationApplicationTests in 6.845 seconds (JVM running for 7.924)\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.423 [main] INFO  o.s.t.c.t.TransactionContext - Began transaction (1) for test context [DefaultTestContext@59402b8f testClass = SpringAngularRegistrationApplicationTests, testInstance = com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests@712213ed, testMethod = testRegisterUser@SpringAngularRegistrationApplicationTests, testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@7188af83 testClass = SpringAngularRegistrationApplicationTests, locations = '{}', classes = '{class com.wissensalt.test.sar.SpringAngularRegistrationApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@be64738, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@48e4374, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@a9cd3b1, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@15eb5ee5], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.populatedRequestContextHolder' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.resetRequestContextHolder' -> true]]; transaction manager [org.springframework.orm.jpa.JpaTransactionManager@3146f3d7]; rollback [true]\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.530 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.530 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.542 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 12 ms\r\nSPRING-ANGULAR-REGISTRATION | 10:11:38.690 [main] INFO  o.h.h.i.QueryTranslatorFactoryInitiator - HHH000397: Using ASTQueryTranslatorFactory\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.013 [main] INFO  o.s.t.c.t.TransactionContext - Rolled back transaction for test: [DefaultTestContext@59402b8f testClass = SpringAngularRegistrationApplicationTests, testInstance = com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests@712213ed, testMethod = testRegisterUser@SpringAngularRegistrationApplicationTests, testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@7188af83 testClass = SpringAngularRegistrationApplicationTests, locations = '{}', classes = '{class com.wissensalt.test.sar.SpringAngularRegistrationApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@be64738, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@48e4374, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@a9cd3b1, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@15eb5ee5], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.populatedRequestContextHolder' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.resetRequestContextHolder' -> true]]\r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.172 s - in com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.058 [Thread-2] INFO  o.s.s.c.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.060 [Thread-2] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.062 [Thread-2] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Shutdown initiated...\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.065 [Thread-2] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Shutdown completed.\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD SUCCESS\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  14.229 s\r\n[INFO] Finished at: 2026-06-26T10:11:39+05:30\r\n[INFO] ------------------------------------------------------------------------",
+        "output_tail": "gframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.populatedRequestContextHolder' -> true, 'org.springframework.test.context.web.ServletTestExecutionListener.resetRequestContextHolder' -> true]]\r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.172 s - in com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.058 [Thread-2] INFO  o.s.s.c.ThreadPoolTaskExecutor - Shutting down ExecutorService 'applicationTaskExecutor'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.060 [Thread-2] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.062 [Thread-2] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Shutdown initiated...\r\nSPRING-ANGULAR-REGISTRATION | 10:11:39.065 [Thread-2] INFO  com.zaxxer.hikari.HikariDataSource - sar-connection-pooling - Shutdown completed.\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD SUCCESS\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  14.229 s\r\n[INFO] Finished at: 2026-06-26T10:11:39+05:30\r\n[INFO] ------------------------------------------------------------------------",
+        "tests_run": 1,
+        "tests_passed": 1,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "passed",
+        "test_type": "existing"
+      }
+    ]
+  }
+}
